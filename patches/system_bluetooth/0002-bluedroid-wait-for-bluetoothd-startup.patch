@@ -1,0 +1,24 @@
+diff --git a/bluedroid/bluetooth.c b/bluedroid/bluetooth.c
+index 0dbce0a..51b6362 100644
+--- a/bluedroid/bluetooth.c
++++ b/bluedroid/bluetooth.c
+@@ -201,6 +201,19 @@ int bt_enable() {
+         goto out;
+     }
+ 
++    {
++        char svc_state[PROPERTY_VALUE_MAX];
++        int wait_bt = 20;
++        while (wait_bt-- > 0) {
++            if (property_get("init.svc.bluetoothd", svc_state, "") > 0 &&
++                    strcmp(svc_state, "running") == 0) {
++                break;
++            }
++            usleep(100000);
++        }
++        usleep(200000);
++    }
++
+     ret = 0;
+ 
+ out:
